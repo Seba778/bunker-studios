@@ -1,0 +1,505 @@
+/* Secciones propias de las páginas. Sin bordes finos ni cajas: superficies por tono. */
+
+/* El título de la portada se desplaza con el scroll dentro de su propia capa. */
+.split-hero-title-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Entrada de cada página (capítulo claro) ---------- */
+
+.intro-body {
+  display: grid;
+  gap: 0.8em;
+  max-width: 40ch;
+  margin: 0 auto;
+  font-size: clamp(22px, 14px + 1.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-align: center;
+}
+
+/* ---------- Home: copias impresas sobre el campo dorado ---------- */
+
+.prints {
+  min-height: 100svh;
+  padding: clamp(72px, 8vw, 128px) 0 clamp(48px, 6vw, 80px);
+  overflow: clip;
+}
+
+.prints-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 5vw, 80px);
+}
+
+.prints-title {
+  font-size: var(--step-display);
+  text-align: center;
+}
+
+.prints-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.print-drop {
+  position: relative;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.print-drop + .print-drop {
+  margin-left: -4vw;
+}
+
+.print {
+  width: clamp(200px, 24vw, 420px);
+  aspect-ratio: 3 / 4;
+  padding: 8px;
+  background: var(--field-paper);
+  transform: translateY(var(--baja)) rotate(var(--giro));
+  transition: transform 200ms var(--ease-out);
+}
+
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .print-drop:hover {
+    z-index: 2;
+  }
+
+  .print-drop:hover .print {
+    transform: translateY(var(--baja)) rotate(0deg);
+  }
+}
+
+.prints-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  align-self: stretch;
+}
+
+.prints-foot p {
+  max-width: 42ch;
+}
+
+/* ---------- Clientes, testimonios y proyectos (cuando haya material) ---------- */
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--margin);
+  align-items: center;
+  list-style: none;
+}
+
+.logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  padding: 20px;
+  background: var(--surface-paper);
+}
+
+.logos img {
+  max-height: 56px;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: var(--margin);
+  margin-top: 64px;
+}
+
+.testimonial blockquote {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.testimonial-author {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: clamp(48px, 6vw, 96px) var(--margin);
+}
+
+.project-media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 20px;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.project-media img,
+.project-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.project p {
+  margin-top: 10px;
+}
+
+.project .project-result {
+  font-weight: 700;
+}
+
+/* ---------- Dos columnas: texto y foto ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 5vw, 96px);
+  align-items: center;
+}
+
+.split .section-head {
+  margin-bottom: 0;
+}
+
+/* En media columna el título baja de tamaño para quedarse en dos líneas. */
+.split .section-title {
+  font-size: clamp(32px, 3.6vw, 64px);
+}
+
+.split-media {
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.split-media.wide {
+  aspect-ratio: 16 / 10;
+}
+
+.split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.address {
+  display: grid;
+  margin-top: 28px;
+  font-size: var(--step-lead);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---------- Personas (equipo e influencers) ---------- */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: clamp(40px, 4vw, 64px) var(--margin);
+}
+
+.person-photo {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.chapter-paper .person-photo {
+  background: var(--surface-paper);
+}
+
+.person-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sin foto autorizada todavía: la inicial a escala de cartel ocupa el retrato. */
+.person-photo span {
+  padding: 0 0 0 16px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: clamp(200px, 22vw, 340px);
+  font-weight: 900;
+  line-height: 0.76;
+  text-transform: uppercase;
+}
+
+.person-name {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.person-role {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.person-bio,
+.person-list {
+  margin-top: 10px;
+}
+
+.person-list {
+  padding-left: 1.1em;
+}
+
+/* Influencers sin fotos autorizadas: los nombres a escala de cartel, uno por línea. */
+.names {
+  display: grid;
+  gap: clamp(8px, 1.4vw, 20px);
+}
+
+.names .person-name {
+  margin: 0;
+  font-size: var(--step-head);
+  line-height: 0.92;
+}
+
+/* ---------- Estudios: fichas ---------- */
+
+.studio-sheets {
+  display: grid;
+  gap: clamp(48px, 6vw, 96px);
+}
+
+.studio-sheet {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--margin);
+}
+
+.studio-sheet-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.studio-sheet-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+.studio-sheet-media img:first-child {
+  grid-column: span 2;
+}
+
+.studio-sheet-body h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.studio-sheet-body > p {
+  margin-top: 10px;
+}
+
+.studio-sheet-body video {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.studio-sheet-body dl {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.studio-sheet-body dt {
+  font-weight: 700;
+}
+
+.studio-sheet-body dd ul {
+  padding-left: 1.1em;
+}
+
+/* ---------- Academy: formatos ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.chip {
+  padding: 16px 22px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* ---------- Bunker VIP: capturas ---------- */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+  gap: var(--margin);
+}
+
+.shots figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+/* ---------- Contacto ---------- */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 120px);
+  align-items: start;
+}
+
+.contact-info {
+  display: grid;
+  gap: 24px;
+  margin-top: 48px;
+  list-style: none;
+}
+
+.contact-info span {
+  display: block;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+.contact-info a {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+.contact-form-wrap {
+  padding: clamp(24px, 3vw, 48px);
+  background: var(--surface);
+}
+
+.contact-intro .section-title {
+  font-size: clamp(32px, 6vw, 104px);
+}
+
+.contact-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+
+.contact-strip-photo {
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.contact-strip-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Páginas legales ---------- */
+
+.legal {
+  max-width: 760px;
+}
+
+.legal h2 {
+  margin: 48px 0 12px;
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.legal p {
+  max-width: 62ch;
+}
+
+.legal a {
+  color: inherit;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .split,
+  .contact-layout,
+  .studio-sheet {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .intro-body {
+    font-size: 22px;
+    text-align: left;
+  }
+
+  .print {
+    width: 52vw;
+  }
+
+  .print-drop + .print-drop {
+    margin-left: -14vw;
+  }
+
+  .print-drop:nth-child(3) {
+    display: none;
+  }
+
+  .contact-form-wrap {
+    padding: 20px 16px;
+  }
+
+  .contact-strip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

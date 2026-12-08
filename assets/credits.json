@@ -1,0 +1,50 @@
+[
+ {
+  "file": "assets/dallas-pacific-ave-west-of-n-griffith.jpg",
+  "media": "image",
+  "ref": "openverse:fdb55864-b252-4723-bd6a-0e7e99cdd78d",
+  "title": "Dallas - Pacific Ave west of N Griffith St",
+  "creator": "Joe Mabel",
+  "creatorUrl": "https://commons.wikimedia.org/wiki/User:Jmabel",
+  "date": null,
+  "license": "CC BY-SA 3.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=4184970",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Dallas_-_Pacific_Ave_west_of_N_Griffith_St.jpg/1920px-Dallas_-_Pacific_Ave_west_of_N_Griffith_St.jpg",
+  "width": 1920,
+  "height": 1440,
+  "bytes": 568262,
+  "credit": "\"Dallas - Pacific Ave west of N Griffith St\" by Joe Mabel, CC BY-SA 3.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-08T19:10:20.776Z"
+ },
+ {
+  "file": "assets/downtown-dallas-skyline.jpg",
+  "media": "image",
+  "ref": "openverse:c3a7a42b-56d8-403c-ab13-72f17e7fa425",
+  "title": "Downtown Dallas Skyline",
+  "creator": "Gattacal",
+  "creatorUrl": "https://commons.wikimedia.org/w/index.php?title=User:Gattacal&action=edit&redlink=1",
+  "date": null,
+  "license": "CC BY-SA 4.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=74169739",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Downtown_Dallas_Skyline.jpg/1920px-Downtown_Dallas_Skyline.jpg",
+  "width": 1920,
+  "height": 599,
+  "bytes": 343741,
+  "credit": "\"Downtown Dallas Skyline\" by Gattacal, CC BY-SA 4.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-08T19:10:22.045Z"
+ }
+]

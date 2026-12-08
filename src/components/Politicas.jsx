@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import '../styles/Politicas.css'
 import { fadeUp, staggerContainer, staggerItem, viewportOptions } from '../utils/animations'
 
@@ -16,7 +17,7 @@ function Politicas() {
         <span className="polf polf-bl" /><span className="polf polf-br" />
       </div>
 
-      <motion.div
+      <Motion.div
         className="pol-logo-wrap"
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -25,11 +26,11 @@ function Politicas() {
       >
         <p className="pol-logo">Bunker</p>
         <p className="pol-logo-sub">AGENCY · STUDIO · GROWTH PARTNER</p>
-      </motion.div>
+      </Motion.div>
 
       <div className="pol-inner">
 
-        <motion.div
+        <Motion.div
           className="pol-header"
           variants={fadeUp}
           initial="hidden"
@@ -41,99 +42,100 @@ function Politicas() {
           <p className="pol-intro-main">
             Operamos con total transparencia. Tu informacion y estrategia son tratadas con estricta confidencialidad.
           </p>
-        </motion.div>
+        </Motion.div>
 
         <div className="pol-grid">
 
-          <motion.div
+          <Motion.div
             className="pol-col"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOptions}
           >
-            <motion.h3 className="pol-col-titulo" variants={fadeUp}>
+            <Motion.h3 className="pol-col-titulo" variants={fadeUp}>
               POLITICAS DE PRIVACIDAD
-            </motion.h3>
+            </Motion.h3>
 
-            <motion.ol className="pol-lista" variants={staggerContainer}>
-              <motion.li variants={staggerItem}>
+            <Motion.ol className="pol-lista" variants={staggerContainer}>
+              <Motion.li variants={staggerItem}>
                 <span className="pol-lista-label">Uso de informacion</span>
                 <span className="pol-lista-texto">
                   Los datos de tu marca se usan unicamente para operar el servicio. Nunca se venden ni comparten con terceros.
                 </span>
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 <span className="pol-lista-label">Confidencialidad</span>
                 <span className="pol-lista-texto">
                   Tu estrategia, guiones y resultados son 100% confidenciales. No se comparte informacion con otras marcas.
                 </span>
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 <span className="pol-lista-label">Contenido grabado</span>
                 <span className="pol-lista-texto">
                   Todo el contenido producido en Bunker es de tu propiedad exclusiva.
                 </span>
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 <span className="pol-lista-label">Seguridad de datos</span>
                 <span className="pol-lista-texto">
                   El acceso a datos internos esta restringido al equipo necesario para brindar el servicio.
                 </span>
-              </motion.li>
-            </motion.ol>
-          </motion.div>
+              </Motion.li>
+            </Motion.ol>
+          </Motion.div>
 
           <div className="pol-divider" />
 
-          <motion.div
+          <Motion.div
             className="pol-col"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOptions}
           >
-            <motion.h3 className="pol-col-titulo pol-col-titulo-white" variants={fadeUp}>
+            <Motion.h3 className="pol-col-titulo pol-col-titulo-white" variants={fadeUp}>
               DISCLAIMER LEGAL
-            </motion.h3>
+            </Motion.h3>
 
-            <motion.p className="pol-texto" variants={fadeUp}>
+            <Motion.p className="pol-texto" variants={fadeUp}>
               Bunker provee infraestructura profesional de live selling, soporte tecnico y asesoria estrategica.
               <strong> No garantizamos resultados especificos en ventas</strong> — los resultados dependen del producto, estrategia y ejecucion del cliente.
-            </motion.p>
+            </Motion.p>
 
-            <motion.p className="pol-responsable" variants={fadeUp}>
+            <Motion.p className="pol-responsable" variants={fadeUp}>
               Como cliente, sos responsable de:
-            </motion.p>
+            </Motion.p>
 
-            <motion.ul className="pol-bullets" variants={staggerContainer}>
-              <motion.li variants={staggerItem}>
+            <Motion.ul className="pol-bullets" variants={staggerContainer}>
+              <Motion.li variants={staggerItem}>
                 <strong>Cumplir con las politicas de TikTok y TikTok Shop</strong> — suspensiones por incumplimiento son responsabilidad del cliente.
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 Garantizar la <strong>legalidad de todos los productos</strong> segun regulaciones de FDA y FTC en USA.
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 El manejo de <strong>inventario, logistica y fulfillment</strong> de los pedidos generados en vivo.
-              </motion.li>
-              <motion.li variants={staggerItem}>
+              </Motion.li>
+              <Motion.li variants={staggerItem}>
                 Mantener los pagos al dia para conservar el acceso continuo al estudio.
-              </motion.li>
-            </motion.ul>
+              </Motion.li>
+            </Motion.ul>
 
-            <motion.div className="pol-sello" variants={fadeUp}>
+            <Motion.div className="pol-sello" variants={fadeUp}>
               <img
-                src="/sellos-bunker.png"
+                src="/img/sellos-bunker.webp"
+                loading="lazy"
                 alt="Bunker — Controlled Spaces. Real Results."
                 className="pol-sello-img"
               />
-            </motion.div>
+            </Motion.div>
 
-          </motion.div>
+          </Motion.div>
 
         </div>
 
-        <motion.div
+        <Motion.div
           className="pol-cierre"
           variants={fadeUp}
           initial="hidden"
@@ -145,10 +147,10 @@ function Politicas() {
             "Empieza en Silver, crece en Gold y en Diamond<br />
             convertis tu marca en una maquina de ventas en TikTok Live."
           </p>
-          <a href="#contacto" className="pol-cierre-cta">
+          <Link to="/contacto?servicio=estudios" className="pol-cierre-cta">
             RESERVAR MI LUGAR AHORA
-          </a>
-        </motion.div>
+          </Link>
+        </Motion.div>
 
       </div>
     </section>

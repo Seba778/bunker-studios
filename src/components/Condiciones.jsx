@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import '../styles/Condiciones.css'
 import { fadeUp, fadeRight, staggerContainer, staggerItem, viewportOptions } from '../utils/animations'
 
@@ -16,7 +16,7 @@ function Condiciones() {
         <span className="cf cf-bl" /><span className="cf cf-br" />
       </div>
 
-      <motion.div
+      <Motion.div
         className="cond-logo-wrap"
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -25,11 +25,11 @@ function Condiciones() {
       >
         <p className="cond-logo">Bunker</p>
         <p className="cond-logo-sub">AGENCY · STUDIO · GROWTH PARTNER</p>
-      </motion.div>
+      </Motion.div>
 
       <div className="cond-inner">
 
-        <motion.div
+        <Motion.div
           className="cond-header"
           variants={fadeUp}
           initial="hidden"
@@ -41,18 +41,18 @@ function Condiciones() {
           <p className="cond-subtitulo">
             Todo lo que necesitas saber antes de reservar tu primer live en Bunker.
           </p>
-        </motion.div>
+        </Motion.div>
 
         <div className="cond-grid">
 
-          <motion.div
+          <Motion.div
             className="cond-left"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOptions}
           >
-            <motion.div className="cond-bloque" variants={staggerItem}>
+            <Motion.div className="cond-bloque" variants={staggerItem}>
               <div className="cond-bloque-header">
                 <div className="cond-bloque-num">01</div>
                 <p className="cond-label">CONTRATO MINIMO</p>
@@ -61,9 +61,9 @@ function Condiciones() {
                 <li>Compromiso minimo de <strong>3 meses</strong> — el tiempo necesario para ver resultados reales en TikTok Live.</li>
                 <li>Despues del periodo inicial, renovacion automatica mes a mes. Cancelacion con 30 dias de aviso.</li>
               </ul>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div className="cond-bloque" variants={staggerItem}>
+            <Motion.div className="cond-bloque" variants={staggerItem}>
               <div className="cond-bloque-header">
                 <div className="cond-bloque-num">02</div>
                 <p className="cond-label">USO DE HORAS</p>
@@ -72,9 +72,9 @@ function Condiciones() {
                 <li>Las horas son <strong>mensuales y no acumulables</strong>. Gold y Diamond tienen prioridad en horarios prime.</li>
                 <li>Cancelaciones con minimo <strong>24 horas de anticipacion</strong>. Fuera de plazo se contabilizan como horas usadas.</li>
               </ul>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div className="cond-bloque" variants={staggerItem}>
+            <Motion.div className="cond-bloque" variants={staggerItem}>
               <div className="cond-bloque-header">
                 <div className="cond-bloque-num">03</div>
                 <p className="cond-label">PAGOS</p>
@@ -83,11 +83,11 @@ function Condiciones() {
                 <li>Pago <strong>mensual y por adelantado</strong>. Aceptamos ACH, Zelle y tarjeta de credito/debito.</li>
                 <li>Retrasos mayores a 5 dias habiles pueden resultar en suspension temporal del servicio.</li>
               </ul>
-            </motion.div>
+            </Motion.div>
 
-          </motion.div>
+          </Motion.div>
 
-          <motion.div
+          <Motion.div
             className="cond-right"
             variants={fadeRight}
             initial="hidden"
@@ -104,14 +104,14 @@ function Condiciones() {
               </p>
             </div>
 
-            <motion.div
+            <Motion.div
               className="addons-grid"
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={viewportOptions}
             >
-              <motion.div className="addon-card" variants={staggerItem}>
+              <Motion.div className="addon-card" variants={staggerItem}>
                 <div className="addon-icono">
                   <svg viewBox="0 0 48 48" fill="none">
                     <rect x="6" y="14" width="36" height="26" rx="3" stroke="#C9A84C" strokeWidth="1.5"/>
@@ -124,9 +124,9 @@ function Condiciones() {
                 <p className="addon-nombre">Operador de camara</p>
                 <p className="addon-desc-small">Profesional dedicado para angulos y transiciones en vivo</p>
                 <p className="addon-precio">$75 / hr</p>
-              </motion.div>
+              </Motion.div>
 
-              <motion.div className="addon-card" variants={staggerItem}>
+              <Motion.div className="addon-card" variants={staggerItem}>
                 <div className="addon-icono">
                   <svg viewBox="0 0 48 48" fill="none">
                     <circle cx="24" cy="16" r="8" stroke="#C9A84C" strokeWidth="1.5"/>
@@ -136,9 +136,9 @@ function Condiciones() {
                 <p className="addon-nombre">Host / Vendedor</p>
                 <p className="addon-desc-small">Presentador bilingue entrenado en live selling para TikTok Shop</p>
                 <p className="addon-precio">$150 – $300 <span>por sesion</span></p>
-              </motion.div>
+              </Motion.div>
 
-              <motion.div className="addon-card" variants={staggerItem}>
+              <Motion.div className="addon-card" variants={staggerItem}>
                 <div className="addon-icono">
                   <svg viewBox="0 0 48 48" fill="none">
                     <path d="M24 4L4 14V26C4 35.9 12.9 45.2 24 48C35.1 45.2 44 35.9 44 26V14L24 4Z" stroke="#C9A84C" strokeWidth="1.5" fill="none"/>
@@ -148,9 +148,9 @@ function Condiciones() {
                 <p className="addon-nombre">Gestion TikTok Shop</p>
                 <p className="addon-desc-small">Setup, catalogo y gestion de ordenes de tu tienda</p>
                 <p className="addon-precio">Retainer <span>personalizado</span></p>
-              </motion.div>
+              </Motion.div>
 
-              <motion.div className="addon-card" variants={staggerItem}>
+              <Motion.div className="addon-card" variants={staggerItem}>
                 <div className="addon-icono">
                   <svg viewBox="0 0 48 48" fill="none">
                     <rect x="6" y="30" width="8" height="12" rx="1" stroke="#C9A84C" strokeWidth="1.5"/>
@@ -163,10 +163,10 @@ function Condiciones() {
                 <p className="addon-nombre">Reporte de performance</p>
                 <p className="addon-desc-small">Analisis mensual de metricas, conversiones y recomendaciones</p>
                 <p className="addon-precio">$200 <span>mensual</span></p>
-              </motion.div>
+              </Motion.div>
 
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
 
         </div>
       </div>

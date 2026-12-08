@@ -1,209 +1,86 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import '../styles/MembershipCards.css'
-import { fadeLeft, fadeRight, staggerContainer, staggerItem, viewportOptions } from '../utils/animations'
+import MembershipDeckSection from './MembershipDeckSection'
+import SectionHead from './SectionHead'
+import { headGroup, leadRise, lineRise, listGroup, listItem, revealViewport } from '../utils/animations'
 
-function PlanCard({ plan, index }) {
-  const planUrl = plan.tipo === 'silver'
-    ? 'https://bunkercreativeagency.com?msopen=/member/plans/hvtojbydjb'
-    : plan.tipo === 'gold'
-    ? 'https://bunkercreativeagency.com?msopen=/member/plans/rxjeeiddai'
-    : 'https://bunkercreativeagency.com?msopen=/member/plans/k7h8splcq2'
+// Membresías Silver, Gold y Diamond. Cada plan es un capítulo de color:
+// Silver sobre papel, Gold sobre dorado, Diamond sobre negro.
+const capitulo = { silver: 'paper', gold: 'gold', diamond: 'dark' }
 
+const planUrls = {
+  silver: 'https://bunkercreativeagency.com?msopen=/member/plans/hvtojbydjb',
+  gold: 'https://bunkercreativeagency.com?msopen=/member/plans/rxjeeiddai',
+  diamond: 'https://bunkercreativeagency.com?msopen=/member/plans/k7h8splcq2',
+}
+
+function Lista({ titulo, items }) {
   return (
-    <div className={`plan plan-${plan.tipo}`} id={plan.tipo}>
-
-      <div className="plan-bg">
-        <div className={`plan-bg-glow plan-bg-glow-${plan.tipo}`} />
-      </div>
-
-      <div className="plan-frame">
-        <span className="pf pf-tl" /><span className="pf pf-tr" />
-        <span className="pf pf-bl" /><span className="pf pf-br" />
-      </div>
-
-      <div className="plan-logo-wrap">
-        <p className="plan-logo">Bunker</p>
-        <p className="plan-logo-sub">AGENCY · STUDIO · GROWTH PARTNER</p>
-      </div>
-
-      <div className="plan-section-header">
-        <span className="plan-section-tag">MEMBERSHIP PROGRAM</span>
-        <p className="plan-section-sub">
-          No es un estudio. Es un sistema para vender en TikTok Live todos los días.
-        </p>
-      </div>
-
-      <div className="plan-inner">
-
-        <motion.div
-          className="plan-info"
-          variants={fadeLeft}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOptions}
-        >
-          <div className="plan-nombre-wrap">
-            <p className="plan-nivel">{plan.nivel}</p>
-            <h2 className="plan-nombre">{plan.nombre}</h2>
-            <div className="plan-nombre-line" />
-            <p className="plan-subtitulo">{plan.subtitulo}</p>
-            <p className="plan-descripcion">{plan.descripcion}</p>
-          </div>
-
-          <motion.div
-            className="plan-listas"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOptions}
-          >
-            <div className="plan-bloque">
-              <p className="plan-bloque-label">INCLUYE:</p>
-              <ul className="plan-lista">
-                {plan.incluye.map((item, i) => (
-                  <motion.li key={i} variants={staggerItem}>
-                    <span className="plan-check">
-                      <svg viewBox="0 0 20 20" fill="none">
-                        <circle cx="10" cy="10" r="9" stroke="#C9A84C" strokeWidth="1.2"/>
-                        <path d="M6 10L9 13L14 7" stroke="#C9A84C" strokeWidth="1.4" strokeLinecap="round"/>
-                      </svg>
-                    </span>
-                    <span className={item.bold ? 'bold' : ''}>{item.texto}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-
-            {plan.backdrop && (
-              <div className="plan-bloque">
-                <p className="plan-bloque-label">+BACKDROP PERSONALIZADO</p>
-                <p className="plan-backdrop-title">PERSONALIZADO</p>
-                <ul className="plan-lista">
-                  {plan.backdrop.map((item, i) => (
-                    <motion.li key={i} variants={staggerItem}>
-                      <span className="plan-check">
-                        <svg viewBox="0 0 20 20" fill="none">
-                          <circle cx="10" cy="10" r="9" stroke="#C9A84C" strokeWidth="1.2"/>
-                          <path d="M6 10L9 13L14 7" stroke="#C9A84C" strokeWidth="1.4" strokeLinecap="round"/>
-                        </svg>
-                      </span>
-                      {item}
-                    </motion.li>
-                  ))}
-                </ul>
-
-                {plan.bonus && (
-                  <div className="plan-bonus-wrap">
-                    <p className="plan-bloque-label">BONUS</p>
-                    <ul className="plan-lista">
-                      {plan.bonus.map((item, i) => (
-                        <motion.li key={i} variants={staggerItem}>
-                          <span className="plan-check">
-                            <svg viewBox="0 0 20 20" fill="none">
-                              <circle cx="10" cy="10" r="9" stroke="#C9A84C" strokeWidth="1.2"/>
-                              <path d="M6 10L9 13L14 7" stroke="#C9A84C" strokeWidth="1.4" strokeLinecap="round"/>
-                            </svg>
-                          </span>
-                          {item}
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {plan.bonus && !plan.backdrop && (
-              <div className="plan-bloque">
-                <p className="plan-bloque-label">BONUS</p>
-                <ul className="plan-lista">
-                  {plan.bonus.map((item, i) => (
-                    <motion.li key={i} variants={staggerItem}>
-                      <span className="plan-check">
-                        <svg viewBox="0 0 20 20" fill="none">
-                          <circle cx="10" cy="10" r="9" stroke="#C9A84C" strokeWidth="1.2"/>
-                          <path d="M6 10L9 13L14 7" stroke="#C9A84C" strokeWidth="1.4" strokeLinecap="round"/>
-                        </svg>
-                      </span>
-                      {item}
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </motion.div>
-
-          <div className="plan-para-quien">
-            <p className="plan-para-label">IDEAL PARA:</p>
-            <p className="plan-para-texto">{plan.paraQuien}</p>
-          </div>
-
-          <div className="plan-precio-wrap">
-            <div className="plan-precio-box">
-              <div className="plan-precio-corners">
-                <span className="pc pc-tl"/><span className="pc pc-tr"/>
-                <span className="pc pc-bl"/><span className="pc pc-br"/>
-              </div>
-              <p className="plan-precio">
-                <span className="precio-num">{plan.precio}</span>
-                <span className="precio-per"> {plan.periodo}</span>
-              </p>
-            </div>
-            <p className="plan-contrato">Compromiso mínimo 3 meses · Pago mensual adelantado</p>
-          </div>
-
-          <a
-            href={planUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`plan-cta plan-cta-${plan.tipo}`}
-          >
-            SOLICITAR ESTE PLAN
-          </a>
-
-        </motion.div>
-
-        <motion.div
-          className="plan-card-wrap"
-          variants={fadeRight}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOptions}
-        >
-          <motion.div
-            className="plan-card-img-wrap"
-            whileHover={{ scale: 1.04, y: -8 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-          >
-            <div className={`plan-card-glow plan-card-glow-${plan.tipo}`} />
-            <img
-              src={`/${plan.tipo === 'silver' ? 'SILVER' : plan.tipo === 'gold' ? 'GOLD' : 'DIAMOND'}.png`}
-              alt={`Bunker ${plan.nombre}`}
-              className="plan-card-img-real"
-            />
-          </motion.div>
-
-          <div className="plan-card-info">
-            <div className="pci-item">
-              <p className="pci-num">{plan.horas}</p>
-              <p className="pci-label">horas / mes</p>
-            </div>
-            <div className="pci-sep" />
-            <div className="pci-item">
-              <p className="pci-num">{plan.mics}</p>
-              <p className="pci-label">micrófono{plan.mics !== '1' ? 's' : ''}</p>
-            </div>
-            <div className="pci-sep" />
-            <div className="pci-item">
-              <p className="pci-num">{plan.soporte}</p>
-              <p className="pci-label">soporte</p>
-            </div>
-          </div>
-
-        </motion.div>
-
-      </div>
+    <div className="plan-block">
+      <h4 className="plan-block-title">{titulo}</h4>
+      <Motion.ul className="plan-list" variants={listGroup} initial="hidden" whileInView="visible" viewport={revealViewport}>
+        {items.map((item) => {
+          const texto = typeof item === 'string' ? item : item.texto
+          return (
+            <Motion.li key={texto} variants={listItem} className={item.bold ? 'is-strong' : undefined}>
+              {texto}
+            </Motion.li>
+          )
+        })}
+      </Motion.ul>
     </div>
+  )
+}
+
+function PlanCard({ plan }) {
+  const tinta = capitulo[plan.tipo]
+  return (
+    <section className={`plan chapter-${tinta}`} id={plan.tipo} data-chapter={tinta}>
+      <div className="container plan-grid">
+        <Motion.div className="plan-main" variants={headGroup} initial="hidden" whileInView="visible" viewport={revealViewport}>
+          <h3 className="plan-name">
+            <span className="line-mask">
+              <Motion.span className="line-inner" variants={lineRise}>{plan.nombre}</Motion.span>
+            </span>
+          </h3>
+          <Motion.p className="plan-sub" variants={leadRise}>{plan.subtitulo}</Motion.p>
+          <Motion.p className="plan-price" variants={leadRise}>
+            <span className="plan-price-num">{plan.precio}</span> <span className="plan-price-per">{plan.periodo}</span>
+          </Motion.p>
+          <Motion.p className="plan-terms" variants={leadRise}>Compromiso mínimo 3 meses · Pago mensual adelantado</Motion.p>
+          <Motion.div className="btn-row" variants={leadRise}>
+            <a href={planUrls[plan.tipo]} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+              Solicitar este plan
+            </a>
+          </Motion.div>
+          <Motion.dl className="plan-figures" variants={leadRise}>
+            <div>
+              <dt>Horas al mes</dt>
+              <dd>{plan.horas}</dd>
+            </div>
+            <div>
+              <dt>Micrófono{plan.mics !== '1' ? 's' : ''}</dt>
+              <dd>{plan.mics}</dd>
+            </div>
+            <div>
+              <dt>Soporte</dt>
+              <dd>{plan.soporte}</dd>
+            </div>
+          </Motion.dl>
+        </Motion.div>
+
+        <div className="plan-detail">
+          <p className="plan-desc">{plan.descripcion}</p>
+          <Lista titulo="Incluye" items={plan.incluye} />
+          {plan.backdrop && <Lista titulo="Backdrop personalizado" items={plan.backdrop} />}
+          {plan.bonus && <Lista titulo="Bonus" items={plan.bonus} />}
+          <div className="plan-block">
+            <h4 className="plan-block-title">Ideal para</h4>
+            <p>{plan.paraQuien}</p>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -284,31 +161,23 @@ const planes = [
 
 function MembershipCards() {
   return (
-    <section className="membership" id="membership">
+    <div className="membership" id="membership">
+      <section className="section chapter-dark membership-intro" data-chapter="dark">
+        <div className="container">
+          <SectionHead title="Tres niveles. Un solo objetivo: vender más.">
+            <p>
+              Cada plan incluye acceso a infraestructura profesional de live selling en Estados Unidos, operada en
+              español para el mercado hispano. Todos los planes requieren un compromiso mínimo de 3 meses.
+            </p>
+          </SectionHead>
+        </div>
+        <MembershipDeckSection />
+      </section>
 
-      <motion.div
-        className="membership-intro"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={viewportOptions}
-      >
-        <span className="membership-tag">ELIGE TU PLAN</span>
-        <h2 className="membership-titulo">
-          Tres niveles.
-          <em>Un solo objetivo: vender más.</em>
-        </h2>
-        <p className="membership-desc">
-          Cada plan incluye acceso a infraestructura profesional de live selling
-          en Estados Unidos, operada en español para el mercado hispano.
-          Todos los planes requieren un compromiso mínimo de 3 meses.
-        </p>
-      </motion.div>
-
-      {planes.map((plan, index) => (
-        <PlanCard key={plan.nombre} plan={plan} index={index} />
+      {planes.map((plan) => (
+        <PlanCard key={plan.nombre} plan={plan} />
       ))}
-    </section>
+    </div>
   )
 }
 

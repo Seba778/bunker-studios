@@ -1,0 +1,115 @@
+.cform {
+  display: grid;
+  gap: 22px;
+}
+
+.cform-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.cform-field {
+  display: grid;
+  gap: 8px;
+}
+
+.cform-field > span {
+  color: var(--muted-light);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Los campos de formulario sí llevan borde: es su convención. */
+.cform input,
+.cform select,
+.cform textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid rgba(244, 239, 229, 0.28);
+  border-radius: 0;
+  background: var(--field-dark);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  font-size: 17px;
+  transition: border-color var(--t-hover) ease;
+}
+
+.cform textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.cform select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c9a84c' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+}
+
+.cform select:invalid {
+  color: var(--muted-light);
+}
+
+.cform option {
+  background: var(--field-dark);
+  color: var(--ink-light);
+}
+
+.cform input:focus,
+.cform select:focus,
+.cform textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.cform-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px; /* taste-skill-ignore: campo trampa invisible, no es una línea */
+  opacity: 0;
+}
+
+.cform-submit {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.cform-error {
+  padding: 16px 18px;
+  background: rgba(217, 83, 79, 0.14);
+}
+
+.cform-done {
+  padding: 12px 0;
+}
+
+.cform-done-title {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cform-alt {
+  margin-top: 14px;
+  color: var(--muted-light);
+}
+
+.cform-alt a {
+  color: var(--ink-light);
+}
+
+@media (max-width: 600px) {
+  .cform-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cform-submit {
+    justify-self: stretch;
+  }
+}

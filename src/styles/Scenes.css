@@ -1,0 +1,346 @@
+/* Momentos de scroll y escenas 3D. */
+
+/* ---------- Índice de servicios con vista previa ---------- */
+
+.sindex {
+  position: relative;
+}
+
+.sindex-list {
+  max-width: 62%;
+  list-style: none;
+}
+
+.sindex-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 24px;
+  padding: 14px 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.sindex-name {
+  font-family: var(--font-display);
+  font-size: var(--step-head);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color var(--t-hover) ease;
+}
+
+.sindex-text {
+  grid-column: 1;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.sindex-arrow {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink);
+  font-size: 32px;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 300ms ease, transform 300ms var(--ease-out);
+}
+
+.sindex-row.is-active .sindex-name,
+.sindex-row.is-active .sindex-text {
+  color: var(--ink);
+}
+
+.sindex-row.is-active .sindex-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.sindex-thumb {
+  display: none;
+}
+
+.sindex-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32%;
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: var(--surface);
+  transition: transform 420ms var(--ease-out);
+}
+
+.sindex-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 400ms ease, transform 700ms var(--ease-expo);
+}
+
+.sindex-frame img.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sindex-frame img.is-on {
+    view-transition-name: var(--vt);
+  }
+}
+
+/* Pantallas táctiles o angostas: cada fila muestra su propia foto y todo queda en tinta plena. */
+@media not ((hover: hover) and (pointer: fine)), (max-width: 900px) {
+  .sindex-list {
+    max-width: none;
+  }
+
+  .sindex-frame {
+    display: none;
+  }
+
+  .sindex-row {
+    color: var(--ink);
+    padding: 0 0 40px;
+  }
+
+  .sindex-text {
+    color: var(--ink);
+  }
+
+  .sindex-thumb {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 14px;
+    object-fit: cover;
+    view-transition-name: var(--vt);
+  }
+
+  .sindex-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- La foto del estudio se abre de ventana a pantalla completa ---------- */
+
+.opening {
+  position: relative;
+  height: 200svh;
+}
+
+.opening-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.opening-window {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.opening-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opening-caption {
+  position: absolute;
+  right: var(--margin);
+  bottom: var(--margin);
+  padding: 8px 14px;
+  background: var(--field-dark);
+  color: var(--ink-light);
+  font-size: var(--step-small);
+}
+
+.opening.is-static {
+  height: auto;
+  margin: 0;
+}
+
+.opening.is-static img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ---------- 3D ---------- */
+
+.three-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.three-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+/* TikTok Shop: etapas con el teléfono fijo */
+.steps {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--margin);
+}
+
+.steps-media {
+  position: sticky;
+  top: var(--nav-height);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: calc(100svh - var(--nav-height));
+}
+
+.steps-stage {
+  width: 100%;
+  height: min(72svh, 760px);
+}
+
+.steps-count {
+  font-size: var(--step-body);
+  font-weight: 600;
+}
+
+.steps-list {
+  list-style: none;
+}
+
+.steps-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 42svh;
+  color: var(--muted);
+  transition: color 240ms ease;
+}
+
+.steps-item.is-active {
+  color: var(--ink);
+}
+
+.steps-title {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.steps-text {
+  max-width: 40ch;
+  margin-top: 12px;
+}
+
+.phone-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.phone-fallback img {
+  height: 92%;
+  aspect-ratio: 9 / 19;
+  border: 8px solid #1d1c1a;
+  border-radius: 32px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .steps {
+    display: block;
+  }
+
+  /* en el teléfono la escena no queda fija: las etapas no pasan por debajo */
+  .steps-media {
+    position: static;
+    height: auto;
+    padding: 8px 0 24px;
+  }
+
+  .steps-stage {
+    height: 34svh;
+  }
+
+  .steps-item {
+    min-height: 46svh;
+  }
+}
+
+/* Estudios: tarjetas de membresía en 3D */
+.deck {
+  max-width: 1400px;
+  margin: 0 auto 64px;
+  padding: 0 var(--margin);
+}
+
+.deck-stage {
+  height: clamp(320px, 40vw, 560px);
+}
+
+.deck-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+}
+
+.deck-fallback img {
+  width: 30%;
+  max-width: 320px;
+  border-radius: 12px;
+}
+
+.deck-planes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 40px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.deck-planes a {
+  color: var(--muted-light);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--t-hover) ease;
+}
+
+.deck-planes a.is-active,
+.deck-planes a:hover {
+  color: var(--ink-light);
+}
+
+.plan {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Estudios: escaneo 3D */
+.scan-stage {
+  height: clamp(320px, 55vw, 680px);
+  margin-bottom: 40px;
+  background: var(--surface);
+}
+
+.scan-canvas {
+  cursor: grab;
+}

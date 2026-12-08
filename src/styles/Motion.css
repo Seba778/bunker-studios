@@ -1,0 +1,133 @@
+/* Capa de movimiento compartida: máscaras de títulos, respuesta al presionar,
+   transiciones entre páginas. Tokens en variables.css. */
+
+/* Máscara para títulos que suben por líneas (LineReveal / SectionHead).
+   El padding/margen negativo evita que se corten las letras con descendente. */
+.line-mask {
+  display: block;
+  overflow: clip;
+  padding-top: 0.2em;
+  margin-top: -0.2em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.line-inner {
+  display: block;
+}
+
+/* La portada se oscurece al salir de pantalla (opacidad controlada por scroll). */
+.page-hero-dim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--black);
+  pointer-events: none;
+}
+
+/* Respuesta al presionar. */
+.btn {
+  transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease,
+    transform var(--t-press) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: none) {
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Transiciones entre páginas (View Transitions) ---------- */
+
+.navbar {
+  view-transition-name: navbar; /* el menú queda quieto mientras cambia la página */
+}
+
+.split-hero-media img,
+.sindex-frame img,
+.sindex-thumb {
+  view-transition-class: picture;
+}
+
+::view-transition-old(root) {
+  animation: vt-leave 200ms var(--ease-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-arrive 380ms var(--ease-out) 60ms both;
+}
+
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-image-pair(*.picture) {
+  overflow: clip;
+}
+
+::view-transition-old(*.picture),
+::view-transition-new(*.picture) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes vt-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- Enlaces: subrayado que aparece al apuntar ---------- */
+
+.footer .footer-nav a,
+.footer .footer-list a,
+.contact-info a,
+.cform-alt a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer .footer-nav a:hover,
+  .footer .footer-list a:hover,
+  .contact-info a:hover,
+  .cform-alt a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Con "reducir movimiento": la página cambia con un fundido, sin desplazamientos ni foto que viaja. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.movimiento-completo)::view-transition-group(*) {
+    animation-duration: 0s !important;
+  }
+
+  :root:not(.movimiento-completo)::view-transition-new(root) {
+    animation-name: vt-fade;
+  }
+
+  :root:not(.movimiento-completo) .btn:active {
+    transform: none;
+  }
+}

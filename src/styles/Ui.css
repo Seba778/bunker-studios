@@ -1,0 +1,559 @@
+/* Sistema compartido: capítulos de color, tipografía, botones y las composiciones
+   de la dirección "La frase es el layout". Sin adornos: ni líneas finas, ni cajas de 1px,
+   ni degradados, ni etiquetas pequeñas en mayúsculas. */
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--margin);
+  top: -80px;
+  z-index: 300;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--ink-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Capítulos: cada sección es un campo de color plano ---------- */
+
+:root {
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+}
+
+.chapter-dark {
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  background: var(--field-dark);
+  color: var(--ink);
+}
+
+.chapter-paper {
+  --ink: var(--ink-dark);
+  --muted: var(--muted-dark);
+  background: var(--field-paper);
+  color: var(--ink);
+}
+
+.chapter-gold {
+  --ink: var(--ink-dark);
+  --muted: #3b3220;
+  background: var(--field-gold);
+  color: var(--ink);
+}
+
+/* ---------- Marco ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.section {
+  padding: var(--section-gap) 0;
+}
+
+.section-alt {
+  background: var(--surface);
+}
+
+.page-top {
+  padding-top: calc(var(--nav-height) + clamp(64px, 8vw, 120px));
+}
+
+/* ---------- Tipografía ---------- */
+
+.display,
+.section-title,
+.split-hero-title,
+.row-title,
+.cta-inv-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: var(--step-head);
+}
+
+.section-title em,
+.split-hero-title em {
+  font-style: normal;
+  color: inherit;
+}
+
+.section-head {
+  margin-bottom: clamp(48px, 6vw, 96px);
+}
+
+.section-head.center {
+  text-align: center;
+}
+
+.section-lead {
+  max-width: 46ch;
+  margin-top: 28px;
+  color: var(--ink);
+  font-size: var(--step-body);
+}
+
+.section-head.center .section-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-lead p + p {
+  margin-top: 14px;
+}
+
+.statement {
+  max-width: 34ch;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+/* Las etiquetas pequeñas sobre los títulos quedan fuera del diseño. */
+.eyebrow { /* taste-skill-ignore: se oculta por compatibilidad */
+  display: none;
+}
+
+/* ---------- Botones: planos, de esquinas rectas, un solo relleno ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn-gold {
+  background: var(--accent);
+  color: var(--ink-dark);
+}
+
+/* Sobre un campo dorado la acción se vuelve negra para seguir destacando. */
+.chapter-gold .btn-gold {
+  background: var(--ink-dark);
+  color: var(--field-paper);
+}
+
+/* Acción secundaria: un enlace subrayado, no una caja con borde. */
+.btn-ghost {
+  min-height: 56px;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover {
+    background: var(--accent-strong);
+  }
+
+  .chapter-gold .btn-gold:hover {
+    background: #2a2723;
+  }
+
+  .btn-ghost:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 40px;
+}
+
+.btn-row.center {
+  justify-content: center;
+}
+
+/* ---------- Portada en dos campos ----------
+   Negro arriba, la foto real del estudio abajo; el título cruza la costura y cambia de tinta. */
+
+.split-hero {
+  --seam: 54%;
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--field-dark);
+}
+
+.split-hero-lower {
+  position: absolute;
+  top: var(--seam);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.split-hero-media,
+.split-hero-media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.split-hero-media img,
+.split-hero-media video {
+  object-fit: cover;
+}
+
+/* Velo neutro sobre la foto para que el texto se lea (el único "degradado" permitido es un velo plano). */
+.split-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 10, 0.5);
+}
+
+.split-hero-title {
+  position: absolute;
+  top: var(--seam);
+  right: var(--margin);
+  left: var(--margin);
+  z-index: 1;
+  font-size: var(--step-display);
+  line-height: 0.86;
+  text-align: center;
+  transform: translateY(-62%);
+}
+
+.split-hero-copy {
+  display: block;
+  padding-top: 0.2em; /* lugar para las tildes de las mayúsculas */
+}
+
+/* Arriba de la costura: tinta dorada sobre negro. Abajo: tinta clara sobre la foto. */
+.split-hero-copy--top {
+  color: var(--accent);
+  clip-path: inset(0 0 38% 0);
+}
+
+.split-hero-copy--bottom {
+  position: absolute;
+  inset: 0;
+  color: var(--ink-light);
+  clip-path: inset(62% 0 0 0);
+}
+
+.split-hero-foot {
+  position: absolute;
+  right: var(--margin);
+  bottom: clamp(28px, 4vw, 56px);
+  left: var(--margin);
+  z-index: 1;
+  text-align: center;
+}
+
+.split-hero-sentence {
+  max-width: 44ch;
+  margin: 0 auto;
+  color: var(--ink-light);
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.split-hero-foot .btn-row {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.split-hero-foot .btn-ghost {
+  color: var(--ink-light);
+}
+
+/* ---------- Declaración con fotos dentro de la frase ---------- */
+
+.intro {
+  padding: clamp(80px, 10vw, 160px) 0;
+}
+
+.intro-text {
+  max-width: 40ch;
+  margin: 0 auto;
+  font-size: clamp(22px, 14px + 1.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-align: center;
+}
+
+.intro-text + .intro-text {
+  margin-top: 0.9em;
+}
+
+.thumb {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.95em;
+  margin: 0 0.12em;
+  overflow: clip;
+  border-radius: 0.14em;
+  vertical-align: -0.1em;
+  background: var(--surface-paper);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Filas colgadas de un eje, con fotos en el margen ---------- */
+
+.rows-head {
+  margin-left: 35%;
+  padding-bottom: clamp(8px, 2vw, 32px);
+}
+
+.rows-head .section-title {
+  font-size: clamp(28px, 4.4vw, 80px);
+}
+
+.rows {
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr) auto;
+  column-gap: var(--margin);
+  align-items: start;
+  padding-top: clamp(48px, 5vw, 88px);
+}
+
+.row-body {
+  grid-column: 2;
+}
+
+.row-text,
+.row-extra {
+  max-width: 42ch;
+}
+
+.row-title {
+  font-size: clamp(28px, 12px + 2.8vw, 56px);
+  line-height: 1;
+}
+
+.row-text {
+  margin-top: 14px;
+  color: var(--ink);
+}
+
+.row-extra {
+  margin-top: 18px;
+}
+
+.row-photo {
+  grid-column: 3;
+  overflow: clip;
+  background: var(--surface);
+}
+
+.row-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tamaños deliberadamente desiguales */
+.row-photo--0 {
+  width: clamp(160px, 17vw, 260px);
+  aspect-ratio: 4 / 5;
+}
+
+.row-photo--1 {
+  width: clamp(200px, 22vw, 340px);
+  aspect-ratio: 3 / 2;
+}
+
+.row-photo--2 {
+  width: clamp(130px, 12vw, 190px);
+  aspect-ratio: 1;
+}
+
+.row-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.row-date {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+/* ---------- Cierre invertido ---------- */
+
+.cta-inv {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(56px, 7vw, 112px);
+  padding: clamp(72px, 8vw, 128px) 0 clamp(32px, 4vw, 48px);
+}
+
+.cta-inv-title {
+  font-size: clamp(28px, 5.6vw, 104px);
+}
+
+.cta-inv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.cta-inv-foot .section-lead {
+  margin-top: 0;
+}
+
+.cta-inv-foot .btn-row {
+  margin-top: 0;
+}
+
+/* ---------- Teléfono / tablet ---------- */
+
+@media (max-width: 900px) {
+  .rows-head {
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .row-body,
+  .row-photo {
+    grid-column: 1;
+  }
+
+  .row-photo--0 {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .row-photo--1 {
+    width: 70%;
+    justify-self: end;
+  }
+
+  .row-photo--2 {
+    width: 55%;
+  }
+}
+
+@media (max-width: 700px) {
+  .split-hero {
+    --seam: 46%;
+    min-height: 560px;
+  }
+
+  .intro-text {
+    text-align: left;
+  }
+
+  .btn-row .btn-gold {
+    flex: 1 1 100%;
+  }
+
+  .intro-text {
+    font-size: 22px;
+  }
+
+  .cta-inv-title {
+    font-size: 24px;
+  }
+
+  .cta-inv-foot .btn-row,
+  .cta-inv-foot .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.movimiento-completo) .btn:active {
+    transform: none;
+  }
+}

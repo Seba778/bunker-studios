@@ -1,124 +1,105 @@
+/* Pie del tablero: la marca construida con bloques, mosaicos de contacto y enlaces, línea legal. */
+
 .footer {
-  background-color: #0a0a0a;
-  border-top: 1px solid #1a1a1a;
-  padding: 60px 80px 40px;
+  margin-top: clamp(72px, 8vw, 120px);
 }
 
-.footer-inner {
-  max-width: 1300px;
-  margin: 0 auto;
+.mark {
   display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-/* Top */
-.footer-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.footer-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  background: linear-gradient(180deg, #e8c96a 0%, #C9A84C 40%, #a07830 70%, #C9A84C 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: 0.15em;
-  line-height: 1;
-}
-
-.footer-tagline {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.45rem;
-  letter-spacing: 0.28em;
-  color: #444;
-  text-transform: uppercase;
-}
-
-.footer-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.footer-nav a {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  color: #666;
+  align-items: flex-end;
+  gap: 4px;
+  height: 34svh;
+  min-height: 200px;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
 }
 
-.footer-nav a:hover { color: #C9A84C; }
-
-.footer-nav span {
-  color: #333;
-  font-size: 0.5rem;
-}
-
-.footer-contact {
+.mark span {
   display: flex;
-  justify-content: flex-end;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--board);
+  font-family: var(--font-display);
+  font-size: clamp(72px, 13vw, 220px);
+  font-weight: 700;
+  line-height: 0.8;
+  transition: transform 300ms var(--ease-out);
 }
 
-.footer-contact p {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  color: #555;
-  text-transform: uppercase;
+@media (hover: hover) and (pointer: fine) {
+  .mark:hover span:nth-child(odd) {
+    transform: translateY(-6px);
+  }
 }
 
-/* Divider */
-.footer-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #1e1e1e, transparent);
+.footer-tiles {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--gap);
 }
 
-/* Bottom */
-.footer-bottom {
+.footer-contact,
+.footer-links {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px;
+}
+
+.footer-contact a {
+  color: var(--g3);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-links a {
+  color: var(--muted-light);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-links a:hover {
+  color: var(--ink-light);
+}
+
+.footer-legal-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 16px 32px;
+  padding: 24px 16px 16px;
+  color: var(--muted-light);
+  font-size: 14px;
 }
 
-.footer-copy {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.6rem;
-  color: #333;
-  letter-spacing: 0.1em;
+.footer-legal-row a {
+  color: inherit;
 }
 
-.footer-disclaimer {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.58rem;
-  color: #2a2a2a;
-  letter-spacing: 0.05em;
+.footer-up {
+  border: 0;
+  background: transparent;
+  color: var(--ink-light);
+  font: 600 15px/1.4 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
 }
 
 @media (max-width: 900px) {
-  .footer { padding: 50px 40px 32px; }
-  .footer-top { grid-template-columns: 1fr; gap: 24px; }
-  .footer-contact { justify-content: flex-start; }
-  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-}
+  .footer-tiles {
+    grid-template-columns: 1fr;
+  }
 
-@media (max-width: 600px) {
-  .footer { padding: 40px 24px 28px; }
+  .mark {
+    height: 160px;
+    min-height: 0;
+  }
 }

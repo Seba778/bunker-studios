@@ -58,7 +58,7 @@
 }
 
 .pol-logo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 700;
   background: linear-gradient(180deg, #e8c96a 0%, #C9A84C 40%, #a07830 70%, #C9A84C 100%);
@@ -69,7 +69,7 @@
 }
 
 .pol-logo-sub {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.42rem;
   letter-spacing: 0.22em;
   color: #444;
@@ -96,7 +96,7 @@
 }
 
 .pol-tag {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.65rem;
   letter-spacing: 0.35em;
   color: #C9A84C;
@@ -108,7 +108,7 @@
 }
 
 .pol-titulo-main {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 900;
   color: #ffffff;
@@ -118,7 +118,7 @@
 }
 
 .pol-intro-main {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   color: #777;
   line-height: 1.9;
@@ -151,7 +151,7 @@
 }
 
 .pol-col-titulo {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -165,7 +165,7 @@
 .pol-col-titulo-white { color: #ffffff; }
 
 .pol-intro {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   color: #888;
   line-height: 1.9;
@@ -197,7 +197,7 @@
   position: absolute;
   left: 0;
   top: 22px;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 1.6rem;
   color: rgba(201,168,76,0.22);
   font-weight: 300;
@@ -205,7 +205,7 @@
 }
 
 .pol-lista-label {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
   color: #C9A84C;
@@ -214,7 +214,7 @@
 }
 
 .pol-lista-texto {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: #777;
   line-height: 1.85;
@@ -222,7 +222,7 @@
 
 /* Derecha */
 .pol-texto {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.92rem;
   color: #777;
   line-height: 1.9;
@@ -231,7 +231,7 @@
 .pol-texto strong { color: #cccccc; font-weight: 600; }
 
 .pol-responsable {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: #aaaaaa;
   font-weight: 600;
@@ -245,7 +245,7 @@
 }
 
 .pol-bullets li {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: #777;
   line-height: 1.8;
@@ -304,7 +304,7 @@
 }
 
 .pol-cierre-texto {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: clamp(1.4rem, 3.2vw, 2.4rem);
   font-weight: 300;
   font-style: italic;
@@ -317,7 +317,7 @@
 }
 
 .pol-cierre-cta {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.25em;

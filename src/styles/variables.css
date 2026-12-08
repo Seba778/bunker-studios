@@ -1,15 +1,61 @@
+/* Sistema visual de Bunker Agency.
+   Dirección C · El tablero (design-taste-frontend, dense-tiles):
+   League Spartan 700 para títulos, Figtree para texto; mosaicos de borde a borde (ver Board.css).
+   Paleta de marca: negro de base, papel cálido y dorado; cada capítulo es un campo de color plano. */
+
 :root {
-  --black: #0a0a0a;
-  --black-soft: #111111;
-  --gold: #C9A84C;
-  --gold-light: #D4AF37;
-  --white: #ffffff;
-  --gray: #cccccc;
-  --gray-dark: #888888;
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Montserrat', sans-serif;
-  --letter-wide: 0.25em;
-  --letter-wider: 0.4em;
+  /* Campos (capítulos) */
+  --field-dark: #0b0b0a;
+  --field-paper: #ecebe6;
+  --field-gold: #c9a84c;
+  --surface: #171614; /* un paso de tono sobre el negro */
+  --surface-paper: #dedcd5;
+
+  /* Tinta */
+  --ink-light: #f2f1ec; /* sobre negro */
+  --ink-dark: #121110; /* sobre papel y dorado */
+  --muted-light: #b9b2a4; /* secundario sobre negro (9:1) */
+  --muted-dark: #4a4438; /* secundario sobre papel (8:1) */
+  --accent: #c9a84c; /* solo en la acción principal */
+  --accent-strong: #d9ba5f;
+
+  /* Compatibilidad con componentes anteriores */
+  --black: var(--field-dark);
+  --black-soft: var(--surface);
+  --black-card: var(--surface);
+  --gold: var(--field-gold);
+  --gold-light: var(--accent-strong);
+  --white: var(--ink-light);
+  --gray: #d6d0c4;
+  --gray-dark: #8f897d;
+  --text-muted: var(--muted-light);
+  --line: rgba(244, 239, 229, 0.14);
+  --line-gold: rgba(201, 168, 76, 0.45);
+
+  /* Tipografía: cinco tamaños (px, porque la raíz es 20px por los componentes heredados) */
+  --font-display: 'League Spartan', 'Arial Narrow', sans-serif;
+  --font-heading: 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --step-small: clamp(14px, 13.6px + 0.1vw, 15px);
+  --step-body: clamp(16px, 15.4px + 0.2vw, 18px);
+  --step-lead: clamp(22px, 16px + 1vw, 30px);
+  --step-head: clamp(36px, 20px + 3vw, 68px);
+  --step-display: clamp(64px, 18vw, 340px);
+  --letter-wide: 0.02em;
+  --letter-wider: 0.04em;
+
+  /* Marco */
+  --margin: clamp(16px, 2.4vw, 36px);
+  --section-gap: clamp(72px, 9vw, 144px);
+  --nav-height: 72px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --t-press: 140ms;
+  --t-hover: 180ms;
 }
 
 * {
@@ -19,14 +65,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 20px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--field-dark);
+  color: var(--ink-light);
   font-family: var(--font-body);
-  line-height: 1.7;
+  font-size: var(--step-body);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
