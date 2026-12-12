@@ -92,7 +92,8 @@ function Navbar() {
           <a href={`https://wa.me/${contacto.whatsapp}`} target="_blank" rel="noopener noreferrer">
             WhatsApp {contacto.telefonoVisible}
           </a>
-          <span>{contacto.direccion.join(', ')}</span>
+          <span>Oficina central: {contacto.direccion.join(', ')}</span>
+          <span>Estudios: {contacto.direccionEstudios.join(', ')}</span>
         </div>
       </nav>
     </header>

@@ -33,7 +33,12 @@ function Footer() {
             WhatsApp {contacto.telefonoVisible}
           </a>
           <a href={contacto.mapsUrl} target="_blank" rel="noopener noreferrer">
+            <span className="footer-label">Oficina central</span>
             {contacto.direccion.join(', ')}
+          </a>
+          <a href={contacto.mapsEstudiosUrl} target="_blank" rel="noopener noreferrer">
+            <span className="footer-label">Estudios</span>
+            {contacto.direccionEstudios.join(', ')}
           </a>
         </div>
         <nav className="tile footer-links" aria-label="Servicios">
@@ -56,7 +61,7 @@ function Footer() {
 
       <div className="footer-legal-row">
         <div>
-          <p>© {new Date().getFullYear()} Bunker Creative Agency · Downtown Dallas, TX</p>
+          <p>© {new Date().getFullYear()} Bunker Creative Agency · Dallas, TX</p>
           {creditosFotos.map((c) => (
             <p key={c.url}>
               Foto: <a href={c.url}>“{c.titulo}”</a> por {c.autor}, <a href={c.licenciaUrl}>{c.licencia}</a>, vía Wikimedia

@@ -16,7 +16,7 @@ const usarVideo = () => window.matchMedia('(min-width: 768px)').matches && !pref
 
 // Cuatro columnas cortas bajo la frase de entrada (todo del documento de contenido).
 const columnas = [
-  { titulo: 'Downtown Dallas.', texto: 'Nuestras oficinas y estudios están en 1700 Pacific Ave, Suite 1870, Dallas, TX 75201.' },
+  { titulo: 'Dallas.', texto: 'Oficina central en 1700 Pacific Ave, Suite 1870 (Downtown) y estudios en 11117 Harry Hines Blvd, Suite 140.' },
   { titulo: 'Siete servicios.', texto: 'Social Media, Content Creation, Influencers & Collabs, TikTok Shop, Estudios, Academy y Bunker VIP.' },
   { titulo: 'Membresías.', texto: 'Silver, Gold y Diamond, para quienes necesitan un espacio de forma recurrente.' },
   { titulo: 'TikTok Shop.', texto: 'Agency Partner: de tu primera tienda a tu próximo gran LIVE.' },
@@ -28,8 +28,8 @@ const COLS = 6
 const ROWS = 4
 const especiales = {
   0: { tipo: 'titulo', texto: 'Aquí es donde sucede.' },
-  8: { tipo: 'dato', texto: 'Downtown Dallas' },
-  13: { tipo: 'dato', texto: 'Suite 1870' },
+  8: { tipo: 'dato', texto: 'Oficina en Downtown' },
+  13: { tipo: 'dato', texto: 'Estudios en Harry Hines' },
   16: { tipo: 'dato', texto: 'LIVE, foto y video' },
   23: { tipo: 'accion', texto: 'Conoce nuestros estudios' },
 }
@@ -165,7 +165,7 @@ function Home() {
         </section>
       )}
 
-      <section className="board-section" data-chapter="dark" aria-label="Nuestras oficinas y estudios en Downtown Dallas">
+      <section className="board-section" data-chapter="dark" aria-label="Nuestra oficina y estudios en Dallas">
         <Mosaico imagen={fotos.estudio.src} />
       </section>
 

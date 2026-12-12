@@ -8,7 +8,7 @@ import { servicios } from '../data/site'
 // franja con el nombre cortado por los bordes, fila de accesos, y tres columnas:
 // foto + datos · foto principal con la frase · tonos dorados que terminan en la acción.
 const accesos = servicios.slice(0, 4)
-const datos = ['Downtown Dallas', 'Suite 1870', `${servicios.length} servicios`, '3 membresías', 'TikTok Shop Partner']
+const datos = ['Oficina en Downtown Dallas', 'Estudios en Harry Hines', `${servicios.length} servicios`, '3 membresías', 'TikTok Shop Partner']
 
 function BoardHero({ imagen, video, lateral, frase }) {
   const reduce = useMenosMovimiento()
@@ -17,7 +17,7 @@ function BoardHero({ imagen, video, lateral, frase }) {
       <source src={video} type="video/mp4" />
     </video>
   ) : (
-    <img src={imagen} alt="Estudio principal de Bunker en Downtown Dallas" fetchPriority="high" />
+    <img src={imagen} alt="Estudio principal de Bunker en Dallas" fetchPriority="high" />
   )
 
   return (

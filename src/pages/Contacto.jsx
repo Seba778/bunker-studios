@@ -55,7 +55,12 @@ function Contacto() {
               </li>
               <li>
                 <a href={contacto.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  {contacto.direccion.join(', ')}
+                  Oficina central: {contacto.direccion.join(', ')}
+                </a>
+              </li>
+              <li>
+                <a href={contacto.mapsEstudiosUrl} target="_blank" rel="noopener noreferrer">
+                  Estudios: {contacto.direccionEstudios.join(', ')}
                 </a>
               </li>
             </Motion.ul>
@@ -67,7 +72,7 @@ function Contacto() {
           </Reveal>
         </div>
 
-        <div className="container contact-strip" aria-label="Nuestro estudio en Downtown Dallas">
+        <div className="container contact-strip" aria-label="Nuestros estudios en Dallas">
           {tira.map((f) => (
             <Shutter key={f.src} className="contact-strip-photo" src={f.src} alt={f.alt} />
           ))}

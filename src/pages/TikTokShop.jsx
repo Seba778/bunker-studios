@@ -47,7 +47,7 @@ function TikTokShop() {
         </div>
       </section>
 
-      <OpeningWindow src={fotos.set.src} alt={fotos.set.alt} caption="Set para transmisiones en vivo · Downtown Dallas" />
+      <OpeningWindow src={fotos.set.src} alt={fotos.set.alt} caption="Set para transmisiones en vivo · Dallas" />
 
       <CtaBand title="Tu siguiente etapa puede empezar con una conversación." actions={ctas} />
 

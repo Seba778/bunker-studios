@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { contactoPath, escaneoEstudio, estudios, fotos, reservasUrl } from '../data/site'
+import { contacto, contactoPath, escaneoEstudio, estudios, fotos, reservasUrl } from '../data/site'
 import Scene3D from '../components/Scene3D'
 import { StudioScan3D } from '../three'
 import PageHero from '../components/PageHero'
@@ -83,11 +83,16 @@ function FichaEstudio({ estudio }) {
 function Estudios() {
   return (
     <>
-      <title>Estudios en Downtown Dallas · Bunker Agency</title>
+      <title>Estudios en Dallas · Bunker Agency</title>
       <PageHero vt="estudios" tag="Estudios" title="El espacio ya está." accent="Trae tu idea." image="/img/studio-gold.webp" actions={<BotonReserva />}>
         <p>
           Ven a grabar, tomar fotos, hacer un LIVE o darle forma a ese proyecto que tienes pendiente. Nuestros
-          estudios en Downtown Dallas están pensados para que llegues y te pongas a crear.
+          estudios en Dallas están pensados para que llegues y te pongas a crear.
+        </p>
+        <p>
+          <a href={contacto.mapsEstudiosUrl} target="_blank" rel="noopener noreferrer">
+            {contacto.direccionEstudios.join(', ')}
+          </a>
         </p>
       </PageHero>
 
@@ -114,7 +119,7 @@ function Estudios() {
               {estudios.map((e) => <FichaEstudio key={e.nombre} estudio={e} />)}
             </div>
           ) : (
-            <OpeningWindow src={fotos.estudio.src} alt={fotos.estudio.alt} caption="Estudio principal · Downtown Dallas" />
+            <OpeningWindow src={fotos.estudio.src} alt={fotos.estudio.alt} caption="Estudio principal · Dallas" />
           )}
         </div>
       </section>

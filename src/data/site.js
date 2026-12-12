@@ -6,8 +6,12 @@ export const contacto = {
   email: 'hello@bunkervisuals.com',
   whatsapp: '14695629878',
   telefonoVisible: '+1 (469) 562-9878',
+  // Oficina central (Downtown Dallas)
   direccion: ['1700 Pacific Ave, Suite 1870', 'Dallas, TX 75201'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=1700+Pacific+Ave+Suite+1870+Dallas+TX+75201',
+  // Estudios (Harry Hines Blvd, no es Downtown)
+  direccionEstudios: ['11117 Harry Hines Blvd, Suite 140', 'Dallas, TX 75229'],
+  mapsEstudiosUrl: 'https://www.google.com/maps/search/?api=1&query=11117+Harry+Hines+Blvd+Suite+140+Dallas+TX+75229',
   // Endpoint que recibe el formulario (POST JSON), configurado con VITE_CONTACT_ENDPOINT.
   formEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
 }
@@ -24,7 +28,7 @@ export const servicios = [
     path: '/social-media',
     nombre: 'Social Media',
     frase: 'Tu marca tiene mucho que contar. Hagamos que conecte.',
-    imagen: '/img/studio-dark.webp',
+    imagen: '/img/social-vaquera-rosa.webp',
   },
   {
     slug: 'content-creation',
@@ -106,17 +110,29 @@ export const clipLive = '/kirk-video.mp4'
 // p. ej. '/3d/estudio.glb'. Vacío = se muestra la galería de fotos.
 export const escaneoEstudio = import.meta.env.VITE_ESTUDIO_3D_URL || ''
 
-// Fotos de oficinas y estudios en Downtown Dallas (Home "Aquí es donde sucede" y Estudios).
+// Fotos de oficinas y estudios en Dallas (Home "Aquí es donde sucede" y Estudios).
 // Fotos con nombre, para repartir en las filas de cada página.
 // Reemplazar por fotos reales de cada servicio en cuanto existan.
 export const fotos = {
-  estudio: { src: '/img/studio-real.webp', alt: 'Estudio principal de Bunker en Downtown Dallas' },
+  estudio: { src: '/img/studio-real.webp', alt: 'Estudio principal de Bunker en Dallas' },
   set: { src: '/img/studio-dark.webp', alt: 'Set para transmisiones en vivo' },
   camara: { src: '/img/studio-camera.webp', alt: 'Cámara de cine en el estudio' },
   luces: { src: '/img/studio-gold.webp', alt: 'Estudio de fotografía y video con iluminación profesional' },
   entrada: { src: '/img/hero-bg.webp', alt: 'Entrada de Bunker' },
   dallas: { src: '/img/dallas-skyline.webp', alt: 'Vista de Downtown Dallas al atardecer' },
 }
+
+// Fotos de contenido para redes entregadas por Bunker (página Social Media).
+export const fotosSocial = [
+  { src: '/img/social-vaquera-rosa.webp', alt: 'Modelo con sombrero vaquero y una rosa en un set rojo' },
+  { src: '/img/social-bife.webp', alt: 'Corte de carne servido sobre tabla de madera ante un telón rojo' },
+  { src: '/img/social-postre.webp', alt: 'Barra de chocolate con chispas bañada en chocolate sobre fondo azul' },
+  { src: '/img/social-vaquera-bolos.webp', alt: 'Modelo con sombrero vaquero sentada en una máquina de bolos' },
+  { src: '/img/social-hamburguesa.webp', alt: 'Hamburguesa de pan negro con cebolla crujiente y romero' },
+  { src: '/img/social-lahmacun.webp', alt: 'Mesa servida con lahmacun, hummus de remolacha y ensalada' },
+  { src: '/img/social-bata.webp', alt: 'Modelo en bata sentada en un banco sobre fondo terracota' },
+  { src: '/img/social-tacos.webp', alt: 'Manos sirviendo salsa roja sobre un taco' },
+]
 
 // Fotos de archivos abiertos usadas en el sitio (licencias que exigen crédito; se muestran en el pie).
 export const creditosFotos = [
@@ -130,7 +146,7 @@ export const creditosFotos = [
 ]
 
 export const galeriaEstudios = [
-  { src: '/img/studio-real.webp', alt: 'Estudio principal de Bunker en Downtown Dallas' },
+  { src: '/img/studio-real.webp', alt: 'Estudio principal de Bunker en Dallas' },
   { src: '/img/studio-dark.webp', alt: 'Set para transmisiones en vivo' },
   { src: '/img/studio-camera.webp', alt: 'Equipo de producción en el estudio' },
   { src: '/img/studio-gold.webp', alt: 'Estudio de fotografía y video con iluminación profesional' },

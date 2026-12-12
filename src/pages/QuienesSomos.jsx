@@ -77,20 +77,29 @@ function QuienesSomos() {
         <div className="container split">
           <Shutter className="split-media wide" src={fotos.dallas.src} alt={fotos.dallas.alt} />
           <div>
-            <SectionHead title="Nuestra casa está en Downtown Dallas.">
+            <SectionHead title="Nuestra casa está en Dallas.">
               <p>
                 Un lugar para reunirnos, compartir ideas, producir y trabajar en lo que sigue para tu marca.
               </p>
             </SectionHead>
             <address className="address">
+              <span className="address-label">Oficina central</span>
               {contacto.direccion.map((linea) => (
                 <span key={linea}>{linea}</span>
               ))}
             </address>
+            <address className="address">
+              <span className="address-label">Estudios</span>
+              <a href={contacto.mapsEstudiosUrl} target="_blank" rel="noopener noreferrer">
+                {contacto.direccionEstudios.map((linea) => (
+                  <span key={linea}>{linea}</span>
+                ))}
+              </a>
+            </address>
             <div className="btn-row">
               <Link to="/contacto" className="btn btn-gold">Hablemos de tu proyecto</Link>
               <a href={contacto.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                Cómo llegar
+                Cómo llegar a la oficina
               </a>
             </div>
           </div>
