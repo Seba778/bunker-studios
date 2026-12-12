@@ -10,6 +10,7 @@ import './styles/Pages.css'
 import './styles/Motion.css'
 import './styles/Scenes.css'
 import './styles/Board.css'
+import './styles/Luxe.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 

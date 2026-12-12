@@ -45,9 +45,20 @@ function ContactForm({ servicioInicial = '', mensajeInicial = '' }) {
       const res = await fetch(contacto.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...datos, servicio: servicioLabel, _subject: asunto, pagina: window.location.href }),
+        body: JSON.stringify({
+          ...datos,
+          servicio: servicioLabel,
+          pagina: window.location.href,
+          _subject: asunto,
+          _replyto: datos.email, // "Responder" en el correo va directo al cliente
+          _template: 'table',
+          _captcha: 'false',
+        }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      // FormSubmit responde 200 con success "false" mientras el formulario no está activado
+      const json = await res.json().catch(() => ({}))
+      if (json.success === 'false' || json.success === false) throw new Error(json.message || 'no enviado')
       setEstado('enviado')
     } catch {
       setEstado('error')

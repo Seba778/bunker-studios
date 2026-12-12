@@ -2,28 +2,16 @@ import { Link } from 'react-router-dom'
 import { contacto, creditosFotos, menu, redes, servicios } from '../data/site'
 import '../styles/Footer.css'
 
-// "La marca, construida en grande": cada letra de BUNKER sale de su propio bloque dorado,
-// de alturas distintas y con las bases alineadas. Debajo, contacto y enlaces en mosaicos.
-const bloques = [
-  { l: 'b', h: 100, c: 'var(--g3)' },
-  { l: 'u', h: 74, c: 'var(--g2)' },
-  { l: 'n', h: 88, c: 'var(--g1)' },
-  { l: 'k', h: 66, c: 'var(--g4)' },
-  { l: 'e', h: 94, c: 'var(--g2)' },
-  { l: 'r', h: 80, c: 'var(--g3)' },
-]
+// Cierre: el nombre de la casa a todo el ancho, en oro, y debajo contacto y enlaces.
 
 function Footer() {
   const generales = menu.filter((m) => !servicios.some((s) => s.path === m.path))
 
   return (
     <footer className="footer board" data-chapter="dark">
-      <Link to="/" className="mark" viewTransition aria-label="Bunker Agency, inicio">
-        {bloques.map((b) => (
-          <span key={b.l} style={{ height: `${b.h}%`, background: b.c }} aria-hidden="true">
-            {b.l}
-          </span>
-        ))}
+      <Link to="/" className="mark-lux" viewTransition aria-label="Bunker Agency, inicio">
+        <span className="mark-lux-name" aria-hidden="true">Bunker</span>
+        <span className="mark-lux-sub" aria-hidden="true">Creative Agency · Dallas</span>
       </Link>
 
       <div className="footer-tiles">

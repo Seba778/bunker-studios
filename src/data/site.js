@@ -12,8 +12,10 @@ export const contacto = {
   // Estudios (Harry Hines Blvd, no es Downtown)
   direccionEstudios: ['11117 Harry Hines Blvd, Suite 140', 'Dallas, TX 75229'],
   mapsEstudiosUrl: 'https://www.google.com/maps/search/?api=1&query=11117+Harry+Hines+Blvd+Suite+140+Dallas+TX+75229',
-  // Endpoint que recibe el formulario (POST JSON), configurado con VITE_CONTACT_ENDPOINT.
-  formEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
+  // Endpoint que recibe el formulario (POST JSON). Por defecto FormSubmit, que reenvía cada
+  // mensaje a hello@bunkervisuals.com (la primera vez pide activar el formulario desde ese correo).
+  // VITE_CONTACT_ENDPOINT lo reemplaza (p. ej. un formulario de Formspree).
+  formEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/hello@bunkervisuals.com',
 }
 
 // { nombre: 'Instagram', url: 'https://instagram.com/...' }

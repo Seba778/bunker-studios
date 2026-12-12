@@ -8,7 +8,7 @@ import { servicios } from '../data/site'
 // franja con el nombre cortado por los bordes, fila de accesos, y tres columnas:
 // foto + datos · foto principal con la frase · tonos dorados que terminan en la acción.
 const accesos = servicios.slice(0, 4)
-const datos = ['Oficina en Downtown Dallas', 'Estudios en Harry Hines', `${servicios.length} servicios`, '3 membresías', 'TikTok Shop Partner']
+const datos = ['Oficina en Downtown Dallas', 'Estudios en Harry Hines', `${servicios.length} servicios`, '3 membresías']
 
 function BoardHero({ imagen, video, lateral, frase }) {
   const reduce = useMenosMovimiento()
@@ -23,7 +23,7 @@ function BoardHero({ imagen, video, lateral, frase }) {
   return (
     <Motion.section className="board bh" data-chapter="dark" variants={listGroup} initial="hidden" animate="visible">
       <Motion.div className="tile bh-name" variants={listItem}>
-        <h1>bunker agency</h1>
+        <h1>Bunker Agency</h1>
       </Motion.div>
 
       <nav className="bh-links" aria-label="Servicios destacados">
@@ -56,10 +56,11 @@ function BoardHero({ imagen, video, lateral, frase }) {
         </Motion.div>
 
         <div className="bh-rail">
-          <Motion.span className="bh-swatch" style={{ background: 'var(--g1)' }} variants={listItem} />
-          <Motion.span className="bh-swatch" style={{ background: 'var(--g2)' }} variants={listItem} />
-          <Motion.span className="bh-swatch" style={{ background: 'var(--g3)' }} variants={listItem} />
-          <Motion.span className="bh-swatch" style={{ background: 'var(--g4)' }} variants={listItem} />
+          <Motion.div className="bh-seal" variants={listItem}>
+            <span className="bh-seal-top">TikTok Shop</span>
+            <span className="bh-seal-main">Agency Partner</span>
+            <span className="bh-seal-foot">Dallas, Texas</span>
+          </Motion.div>
           <Motion.div variants={listItem} className="bh-action-wrap">
             <Link to="/contacto" className="bh-action" viewTransition>
               Hablemos de tu marca <span aria-hidden="true">→</span>

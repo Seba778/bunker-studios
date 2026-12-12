@@ -1,0 +1,591 @@
+/* Capa luxury corporativa (pedido del cliente, 2026-12): se importa la última en App.jsx.
+   Mantiene la estructura del tablero y le cambia el acabado:
+   - Bodoni Moda (serif de alto contraste) para títulos, Manrope para texto y controles.
+   - Oro metálico en degradado para acciones, sellos y el nombre de cada página.
+   - Superficies negras con profundidad (degradado suave) y filetes dorados finos.
+   - Movimiento lento y discreto: brillo que cruza los botones, destello en el oro, zoom en fotos.
+   El cliente pidió degradados y filetes: aquí se apartan a propósito de las reglas de la skill. */
+
+:root {
+  --lux-gold: linear-gradient(115deg, #7a5c22 0%, #c9a24a 22%, #f1dc9c 44%, #d4b25c 58%, #a8832f 78%, #e6cb7e 100%);
+  --lux-tile: linear-gradient(160deg, #1b1a17 0%, #121210 55%, #0e0e0d 100%);
+  --lux-tile-2: linear-gradient(160deg, #201e1a 0%, #151412 100%);
+  --lux-ivory: linear-gradient(160deg, #f4efe2 0%, #e9e1cc 100%);
+  --lux-line: rgba(201, 168, 76, 0.22);
+  --lux-line-strong: rgba(201, 168, 76, 0.5);
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(201, 168, 76, 0.07), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(201, 168, 76, 0.04), transparent 60%),
+    #0a0a09;
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  letter-spacing: 0.005em;
+}
+
+::selection {
+  background: #c9a84c;
+  color: #0a0a09;
+}
+
+/* ---------- Tipografía: serif de alto contraste, peso medio, sin apretar ---------- */
+
+h1,
+h2,
+h3,
+.section-title,
+.ph-title,
+.fl-title,
+.fl-row-title,
+.cta-title,
+.sv-name,
+.sv-cta-title,
+.mosaic-titulo h2,
+.mosaic-dato p,
+.bh-statement,
+.plan-name,
+.plan-sub,
+.plan-price-num,
+.plan-figures dd,
+.deck-planes a,
+.steps-title,
+.row-title,
+.person-name,
+.legal h2,
+.project h3,
+.cform-done-title,
+.navbar-menu-list a {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+
+.section-title {
+  font-size: clamp(34px, 1.6vw + 24px, 56px);
+  line-height: 1.06;
+}
+
+/* filete dorado corto bajo cada título de sección: la firma de la casa */
+.section-title::after,
+.fl-title::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-top: 24px;
+  background: var(--lux-gold);
+}
+
+.intro-text,
+.intro-body,
+.statement,
+.plan-desc,
+.lead-line,
+.testimonial blockquote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.lead-line {
+  font-size: clamp(24px, 1.3vw + 16px, 36px);
+}
+
+/* textos de apoyo: más aire, mejor lectura */
+.ph-intro,
+.fl-row-text,
+.four-cols p,
+.cta-text,
+.sv-text {
+  line-height: 1.65;
+}
+
+/* ---------- Botones: oro metálico con un brillo que lo cruza ---------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  min-height: 52px;
+  padding: 0 30px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 300ms var(--lux-ease), color 300ms ease, background-position 900ms var(--lux-ease);
+}
+
+.btn-gold,
+.navbar-cta {
+  background: var(--lux-gold);
+  background-size: 180% 100%;
+  background-position: 0% 0;
+  color: #15120b;
+}
+
+.btn-gold::after,
+.navbar-cta::after,
+.sv-cta::after,
+.bh-action::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover,
+  .navbar-cta:hover {
+    background-position: 100% 0;
+  }
+
+  .btn-gold:hover::after,
+  .navbar-cta:hover::after,
+  .sv-cta:hover::after,
+  .bh-action:hover::after {
+    transform: translateX(120%);
+    transition: transform 900ms var(--lux-ease);
+  }
+}
+
+/* sobre el mosaico dorado, la acción es negra con letras de oro */
+.cta-main .btn-gold {
+  background: #0d0c0a;
+  color: #e6cb7e;
+}
+
+.btn-ghost {
+  color: var(--ink-light);
+  text-decoration: none;
+  background-image: var(--lux-gold);
+  background-size: 100% 1px;
+  background-position: 0 85%;
+  background-repeat: no-repeat;
+}
+
+.chapter-paper .btn-ghost,
+.cta-main .btn-ghost {
+  color: var(--ink-dark);
+}
+
+/* La barra de navegación se estiliza en Navbar.css. */
+
+/* ---------- Mosaicos: profundidad y filete dorado ---------- */
+
+.tile {
+  background: var(--lux-tile);
+  box-shadow: inset 0 0 0 1px var(--lux-line);
+}
+
+.sv-strip,
+.fl-row {
+  background: var(--lux-tile);
+}
+
+.fl-row:nth-child(even) {
+  background: var(--lux-tile-2);
+}
+
+.fl-rows {
+  gap: 1px;
+  background: var(--lux-line);
+}
+
+/* ---------- Nombre de cada página: oro metálico que respira ---------- */
+
+.bh-name {
+  padding: clamp(14px, 1.6vw, 26px) 0 clamp(20px, 2vw, 32px);
+}
+
+.bh-name h1,
+.bh-name p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(64px, 9.6vw, 176px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 0.04em 0 0.1em;
+  color: transparent;
+  background: var(--lux-gold);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: lux-shine 14s ease-in-out infinite alternate;
+}
+
+@keyframes lux-shine {
+  from {
+    background-position: 0% 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* ---------- Portada del inicio ---------- */
+
+.bh-facts {
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9c79a;
+}
+
+.bh-statement {
+  background: linear-gradient(0deg, rgba(10, 10, 9, 0.92) 0%, rgba(10, 10, 9, 0.75) 70%, rgba(10, 10, 9, 0) 100%);
+  padding: 64px 32px 28px;
+  font-size: clamp(26px, 1.4vw + 16px, 40px);
+}
+
+.bh-rail {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.bh-seal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  background: var(--lux-gold);
+  background-size: 100% 220%;
+  color: #15120b;
+  animation: lux-shine-v 16s ease-in-out infinite alternate;
+}
+
+@keyframes lux-shine-v {
+  from {
+    background-position: 0 0%;
+  }
+
+  to {
+    background-position: 0 100%;
+  }
+}
+
+.bh-seal-top,
+.bh-seal-foot {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.bh-seal-main {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.bh-action {
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  background: #0d0c0a;
+  box-shadow: inset 0 0 0 1px var(--lux-line-strong);
+  color: #e6cb7e;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bh-action:hover {
+  background: #15130f;
+}
+
+.bh-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bh-link:hover {
+  background: var(--lux-gold);
+  color: #15120b;
+}
+
+/* ---------- Banda en movimiento ---------- */
+
+.marquee-track {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: transparent;
+  background: var(--lux-gold);
+  background-size: 50% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Encabezado de página ---------- */
+
+.ph-title {
+  font-size: clamp(36px, 1.8vw + 22px, 58px);
+  line-height: 1.05;
+}
+
+.ph-frase {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d9b960;
+}
+
+/* ---------- Servicios ---------- */
+
+.sv-name {
+  font-size: 24px;
+}
+
+.sv-cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--lux-gold);
+  background-size: 100% 200%;
+  transition: background-position 900ms var(--lux-ease);
+}
+
+.sv-cta:hover {
+  background: var(--lux-gold);
+  background-size: 100% 200%;
+  background-position: 0 100%;
+}
+
+.sv-cta-go {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Listas: celda marfil ---------- */
+
+.fl-cell {
+  background: var(--lux-ivory);
+  box-shadow: inset 0 0 0 1px rgba(168, 134, 47, 0.35);
+}
+
+.fl-title::after {
+  margin-top: 20px;
+}
+
+.fl-row-title {
+  font-size: clamp(22px, 0.8vw + 16px, 28px);
+  line-height: 1.12;
+}
+
+/* ---------- Mosaico del estudio ---------- */
+
+.mosaic-titulo {
+  background: var(--lux-gold);
+  background-size: 160% 160%;
+  color: #15120b;
+}
+
+.mosaic-dato {
+  background: var(--lux-ivory);
+}
+
+.mosaic-action {
+  background: #0d0c0a;
+  box-shadow: inset 0 0 0 1px var(--lux-line-strong);
+  color: #e6cb7e;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mosaic-action:hover {
+  background: #15130f;
+}
+
+/* ---------- Cierre dorado ---------- */
+
+.cta-main {
+  background: var(--lux-gold);
+  background-size: 220% 100%;
+  color: #15120b;
+  animation: lux-shine 18s ease-in-out infinite alternate;
+}
+
+.cta-title {
+  font-size: clamp(36px, 1.8vw + 22px, 60px);
+  line-height: 1.04;
+}
+
+/* ---------- Galería de Social Media ---------- */
+
+.shot {
+  box-shadow: inset 0 0 0 1px var(--lux-line);
+}
+
+/* ---------- Fotos: entran con un zoom lento ---------- */
+
+.ph-photo img,
+.sv-photo img,
+.shot img,
+.fl-photo img {
+  animation: lux-settle 1800ms var(--lux-ease) backwards;
+}
+
+@keyframes lux-settle {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* dos secciones oscuras seguidas no suman su aire */
+.section.chapter-dark + .board-section {
+  padding-top: 0;
+}
+
+/* ---------- Secciones claras: marfil en lugar de papel ---------- */
+
+.chapter-paper {
+  background: var(--lux-ivory);
+}
+
+/* ---------- Pie: el nombre de la casa en oro ---------- */
+
+.mark-lux {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(40px, 6vw, 96px) 0 clamp(32px, 4vw, 64px);
+  border-top: 1px solid var(--lux-line);
+  text-decoration: none;
+}
+
+.mark-lux-name {
+  font-family: var(--font-display);
+  font-size: clamp(96px, 19vw, 340px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: transparent;
+  background: var(--lux-gold);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: lux-shine 14s ease-in-out infinite alternate;
+}
+
+.mark-lux-sub {
+  color: #d9c79a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* cifras y direcciones en la sans: el Bodoni chico vuelve ambiguos los números */
+.footer .footer-contact a {
+  font-family: var(--font-body);
+  font-size: clamp(17px, 0.6vw + 13px, 22px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.footer .footer-contact a:first-child {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 1vw + 16px, 34px);
+}
+
+.footer-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  transition: color 250ms ease;
+}
+
+/* ---------- Teléfono ---------- */
+
+@media (max-width: 900px) {
+  .bh-rail {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .bh-action {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .bh-name h1 {
+    font-size: 12.4vw;
+  }
+
+}
+
+/* campo dorado de capítulo (plan Gold): oro metálico */
+.chapter-gold {
+  background: var(--lux-gold);
+  background-size: 100% 100%;
+}
+
+/* ---------- Menos movimiento: el acabado queda, el movimiento se va ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.movimiento-completo) .bh-name h1,
+  :root:not(.movimiento-completo) .bh-name p,
+  :root:not(.movimiento-completo) .bh-seal,
+  :root:not(.movimiento-completo) .cta-main,
+  :root:not(.movimiento-completo) .mark-lux-name,
+  :root:not(.movimiento-completo) .ph-photo img,
+  :root:not(.movimiento-completo) .sv-photo img,
+  :root:not(.movimiento-completo) .shot img,
+  :root:not(.movimiento-completo) .fl-photo img {
+    animation: none;
+  }
+}
+
+.movimiento-reducido .bh-name h1,
+.movimiento-reducido .bh-name p,
+.movimiento-reducido .bh-seal,
+.movimiento-reducido .cta-main,
+.movimiento-reducido .mark-lux-name,
+.movimiento-reducido .ph-photo img,
+.movimiento-reducido .sv-photo img,
+.movimiento-reducido .shot img,
+.movimiento-reducido .fl-photo img {
+  animation: none;
+}
+
+
+/* Botón flotante de MemberSpace oculto (pedido del cliente). El script sigue cargado en
+   index.html porque los botones de los planes abren su checkout con ?msopen=. */
+ms-button,
+[class*='MemberSpaceWidgetInternal__Button'] {
+  display: none !important;
+}
+
+/* confirmación del formulario: frase en tipo oración, no en mayúsculas */
+.cform .cform-done-title,
+.cform-done .cform-done-title {
+  font-size: clamp(24px, 1vw + 16px, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: none;
+}
