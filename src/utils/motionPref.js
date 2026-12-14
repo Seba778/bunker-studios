@@ -2,11 +2,10 @@ import { useReducedMotion } from 'framer-motion'
 
 // Preferencia de movimiento del sitio, en un solo lugar.
 //
-// - Producción: respeta la preferencia del visitante ("reducir movimiento" del sistema).
-// - Desarrollo (npm run dev): muestra siempre el movimiento completo, para poder revisar el diseño
-//   aunque el sistema operativo tenga las animaciones apagadas.
-// - Forzar a mano en cualquier entorno (se recuerda en el navegador):
-//     ?movimiento=completo · ?movimiento=reducido · ?movimiento=auto (vuelve a seguir al sistema)
+// - Por defecto (desarrollo y producción): movimiento completo para todos, aunque el sistema
+//   operativo tenga las animaciones apagadas (pedido del cliente: "que funcionen para todos").
+// - Elegir a mano (se recuerda en el navegador):
+//     ?movimiento=reducido · ?movimiento=auto (sigue al sistema) · ?movimiento=completo
 
 const CLAVE = 'bunker:movimiento'
 
@@ -29,7 +28,9 @@ function leerEleccion() {
 
 const eleccion = typeof window === 'undefined' ? null : leerEleccion()
 
-export const forzarCompleto = eleccion ? eleccion === 'completo' : import.meta.env.DEV
+// Por decisión del cliente, todos los visitantes ven el movimiento completo aunque su sistema
+// pida "reducir movimiento"; solo ?movimiento=reducido (o =auto) lo cambia en ese navegador.
+export const forzarCompleto = eleccion ? eleccion === 'completo' : true
 export const forzarReducido = eleccion === 'reducido'
 
 // Para framer-motion <MotionConfig reducedMotion=...>.
